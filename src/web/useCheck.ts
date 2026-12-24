@@ -18,7 +18,12 @@ export function useCheck(source: string): Check | undefined {
     const id = ++latest.current;
     let limit: ReturnType<typeof setTimeout> | undefined;
     const pause = setTimeout(() => {
-      worker.current ??= new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
+      try {
+        worker.current ??= new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
+      } catch { // A sandboxed frame does not allow workers.
+        setCheck({ source, findings: [], units: [], error: 'This browser window does not allow the checker to run. Open the site in its own tab.', milliseconds: 0 });
+        return;
+      }
       const current = worker.current;
       const fail = (error: string) => {
         current.terminate();
