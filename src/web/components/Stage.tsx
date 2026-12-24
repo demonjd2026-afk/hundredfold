@@ -1,11 +1,11 @@
 import NumberFlow from '@number-flow/react';
 import { lazy, Suspense } from 'react';
-import { cn } from '../lib/cn.js';
-import { hasWebGL } from '../lib/webgl.js';
-import { amountParts, type Quantity } from '../format.js';
+import { cn } from '../lib/cn';
+import { hasWebGL } from '../lib/webgl';
+import { amountParts, type Quantity } from '../format';
 
-const CoinScene = lazy(() => import('./CoinScene.js'));
-const FlutedBackdrop = lazy(() => import('./FlutedBackdrop.js'));
+const CoinScene = lazy(() => import('./CoinScene'));
+const FlutedBackdrop = lazy(() => import('./FlutedBackdrop'));
 const MOST_COINS = 1000;
 
 const WORDS = {

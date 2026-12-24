@@ -1,6 +1,6 @@
-import { analyze, readUnits } from '../engine/index.js';
-import { suggestFix } from '../fix/index.js';
-import type { CheckRequest, CheckResponse } from './protocol.js';
+import { analyze, readUnits } from '../engine/index';
+import { suggestFix } from '../fix/index';
+import type { CheckRequest, CheckResponse } from './protocol';
 
 const MAX_FIXES = 8;
 

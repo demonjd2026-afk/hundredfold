@@ -1,6 +1,6 @@
 import { AppWindow, Boxes, Cpu, Lock, MonitorPlay, ShieldCheck, Sparkles, TerminalSquare, type LucideIcon } from 'lucide-react';
-import { AnimatedBeam } from './magic/animated-beam.js';
-import { Card, toneStyle, type Tone } from './ui/card.js';
+import { AnimatedBeam } from './magic/animated-beam';
+import { Card, toneStyle, type Tone } from './ui/card';
 
 const TOOLS: { tone: Tone; Icon: LucideIcon; name: string; tools: [string, string][] }[] = [
   { tone: 'plum', Icon: ShieldCheck, name: 'Build and checks', tools: [

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { analyze } from '../engine/index.js';
-import { suggestFix } from './index.js';
+import { analyze } from '../engine/index';
+import { suggestFix } from './index';
 
 const pay = (amount: string) => `razorpay.orders.create({ amount: ${amount} });`;
 

@@ -1,10 +1,10 @@
 import { ArrowUpRight, Hammer, Home, Play } from 'lucide-react';
-import { cn } from '../lib/cn.js';
-import { REPOSITORY } from '../links.js';
-import type { Route } from '../useRoute.js';
-import { ThemeToggler } from './magic/theme-toggler.js';
-import { LinkButton } from './ui/button.js';
-import { SlidingHighlight } from './ui/sliding-tab.js';
+import { cn } from '../lib/cn';
+import { REPOSITORY } from '../links';
+import type { Route } from '../useRoute';
+import { ThemeToggler } from './magic/theme-toggler';
+import { LinkButton } from './ui/button';
+import { SlidingHighlight } from './ui/sliding-tab';
 
 const PAGES = [
   { page: 'home', name: 'Overview', href: '#/', Icon: Home },

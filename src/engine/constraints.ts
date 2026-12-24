@@ -1,9 +1,9 @@
 import type { Node } from '@babel/types';
-import { looksLikeCount, looksLikePercent, unitFromFunctionName, unitFromName } from './names.js';
-import { resolveScopes, type Binding } from './scopes.js';
-import { UnitSolver, type Anchor } from './solver.js';
-import type { SourceLocation } from './types.js';
-import { divide, equal, multiply, parseDecimal, rational, units, type Rational } from './units.js';
+import { looksLikeCount, looksLikePercent, unitFromFunctionName, unitFromName } from './names';
+import { resolveScopes, type Binding } from './scopes';
+import { UnitSolver, type Anchor } from './solver';
+import type { SourceLocation } from './types';
+import { divide, equal, multiply, parseDecimal, rational, units, type Rational } from './units';
 
 // Babel's node types are a large union; the checks on `type` below keep access honest.
 type Any = any; // eslint-disable-line @typescript-eslint/no-explicit-any

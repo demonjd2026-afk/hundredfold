@@ -1,11 +1,11 @@
 import { ArrowRight, DollarSign, IndianRupee, Timer } from 'lucide-react';
 import { useState } from 'react';
-import { Limits } from '../components/Limits.js';
-import { Stage } from '../components/Stage.js';
-import { Terminal } from '../components/Terminal.js';
-import { Button, LinkButton } from '../components/ui/button.js';
-import { toneStyle } from '../components/ui/card.js';
-import { useCheck } from '../useCheck.js';
+import { Limits } from '../components/Limits';
+import { Stage } from '../components/Stage';
+import { Terminal } from '../components/Terminal';
+import { Button, LinkButton } from '../components/ui/button';
+import { toneStyle } from '../components/ui/card';
+import { useCheck } from '../useCheck';
 
 const BUG = 'razorpay.orders.create({ amount: totalPaise * 100 });';
 

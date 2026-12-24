@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { analyze, type AnalysisResult } from './index.js';
+import { analyze, type AnalysisResult } from './index';
 
 // Acceptance tests. Do not edit these to make the engine pass.
 

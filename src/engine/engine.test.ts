@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { analyze, readUnits } from './index.js';
+import { analyze, readUnits } from './index';
 
 describe('analyze', () => {
   it('proves a Razorpay amount converted from paise twice is 100 times too large', () => {

@@ -1,8 +1,8 @@
 import { motion } from 'motion/react';
-import { cn } from '../lib/cn.js';
-import { plural, timesText } from '../format.js';
-import type { UnitFact } from '../../engine/index.js';
-import type { CheckedFinding } from '../protocol.js';
+import { cn } from '../lib/cn';
+import { plural, timesText } from '../format';
+import type { UnitFact } from '../../engine/index';
+import type { CheckedFinding } from '../protocol';
 
 interface Props { finding: CheckedFinding | undefined; units: UnitFact[]; active: number | null; onActive: (index: number | null) => void }
 

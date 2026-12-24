@@ -1,7 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { motion } from 'motion/react';
-import { cn } from '../lib/cn.js';
-import { REPOSITORY } from '../links.js';
+import { cn } from '../lib/cn';
+import { REPOSITORY } from '../links';
 
 const LINKS = [
   { title: 'See it work', links: [['Overview', '#/'], ['Razorpay order', '#/demo/razorpay'], ['Stripe payment', '#/demo/stripe'], ['Session timer', '#/demo/timer']] },

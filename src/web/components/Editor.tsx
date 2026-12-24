@@ -5,7 +5,7 @@ import { EditorState, StateEffect, StateField, type Range, type Text } from '@co
 import { Decoration, EditorView, highlightSpecialChars, keymap, lineNumbers, type DecorationSet } from '@codemirror/view';
 import { tags } from '@lezer/highlight';
 import { useEffect, useRef } from 'react';
-import type { SourceLocation } from '../../engine/index.js';
+import type { SourceLocation } from '../../engine/index';
 
 interface Marks { path: SourceLocation[]; active: number | null }
 

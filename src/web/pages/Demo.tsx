@@ -1,17 +1,17 @@
 import { Check } from 'lucide-react';
 import { ToggleGroup } from 'radix-ui';
 import { useMemo, useState } from 'react';
-import { Editor } from '../components/Editor.js';
-import { Inside } from '../components/Inside.js';
-import { Proof } from '../components/Proof.js';
-import { toneStyle } from '../components/ui/card.js';
-import { SlidingHighlight } from '../components/ui/sliding-tab.js';
-import { Result, type Applied } from '../components/Result.js';
-import { cn } from '../lib/cn.js';
-import { examples } from '../examples.js';
-import { quantityOf, type Quantity } from '../format.js';
-import type { CheckedFinding } from '../protocol.js';
-import { useCheck } from '../useCheck.js';
+import { Editor } from '../components/Editor';
+import { Inside } from '../components/Inside';
+import { Proof } from '../components/Proof';
+import { toneStyle } from '../components/ui/card';
+import { SlidingHighlight } from '../components/ui/sliding-tab';
+import { Result, type Applied } from '../components/Result';
+import { cn } from '../lib/cn';
+import { examples } from '../examples';
+import { quantityOf, type Quantity } from '../format';
+import type { CheckedFinding } from '../protocol';
+import { useCheck } from '../useCheck';
 
 const DEFAULT_AMOUNTS: Record<Quantity, number> = { INR: 499, USD: 49, time: 30 };
 const GUIDE = [

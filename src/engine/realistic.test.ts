@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { analyze } from './index.js';
+import { analyze } from './index';
 
 const provenIn = (source: string) => analyze(source).findings.filter((finding) => finding.verdict === 'proven');
 

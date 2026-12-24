@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { CheckRequest, CheckResponse } from './protocol.js';
+import type { CheckRequest, CheckResponse } from './protocol';
 
 const TIME_LIMIT_MS = 2000;
 const TYPING_PAUSE_MS = 180;

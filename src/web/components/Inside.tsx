@@ -1,9 +1,9 @@
 import { Braces, GitCompareArrows, ListTree, RefreshCcwDot } from 'lucide-react';
 import { Fragment } from 'react';
-import { REPOSITORY } from '../links.js';
-import type { Check } from '../useCheck.js';
-import { AnimatedBeam } from './magic/animated-beam.js';
-import { toneStyle, type Tone } from './ui/card.js';
+import { REPOSITORY } from '../links';
+import type { Check } from '../useCheck';
+import { AnimatedBeam } from './magic/animated-beam';
+import { toneStyle, type Tone } from './ui/card';
 
 interface Props { check: Check | undefined; tried: number | undefined }
 

@@ -1,5 +1,5 @@
-import type { SourceLocation } from './types.js';
-import { divide, equal, multiply, rational, type Rational, type Unit } from './units.js';
+import type { SourceLocation } from './types';
+import { divide, equal, multiply, rational, type Rational, type Unit } from './units';
 
 /**
  * A fact about one node. A "sink" is an API that demands a unit, a "target" is a name

@@ -1,7 +1,7 @@
 import { parse } from '@babel/parser';
-import { analyze } from '../engine/index.js';
-import type { Finding, SourceLocation } from '../engine/index.js';
-import { equal, parseDecimal, rational } from '../engine/units.js';
+import { analyze } from '../engine/index';
+import type { Finding, SourceLocation } from '../engine/index';
+import { equal, parseDecimal, rational } from '../engine/units';
 
 /** One text edit. Offsets are UTF-16 positions in the original source. */
 export interface Fix {

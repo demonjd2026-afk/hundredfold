@@ -1,6 +1,6 @@
-import type { Anchor, Contradiction } from './solver.js';
-import type { Finding, SourceLocation } from './types.js';
-import { toNumber } from './units.js';
+import type { Anchor, Contradiction } from './solver';
+import type { Finding, SourceLocation } from './types';
+import { toNumber } from './units';
 
 const PLURAL: Readonly<Record<string, string>> = { paise: 'paise' };
 const plural = (unit: string): string => PLURAL[unit] ?? `${unit}s`;

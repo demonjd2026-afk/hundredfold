@@ -1,6 +1,6 @@
 import type { LucideIcon } from 'lucide-react';
 import type { CSSProperties, ReactNode } from 'react';
-import { cn } from '../../lib/cn.js';
+import { cn } from '../../lib/cn';
 
 export type Tone = 'green' | 'teal' | 'blue' | 'plum' | 'amber' | 'coral';
 

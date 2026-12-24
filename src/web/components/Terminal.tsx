@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { cn } from '../lib/cn.js';
+import { cn } from '../lib/cn';
 
 export interface Line { text: string; kind?: 'command' | 'good' | 'bad' | 'note' }
 

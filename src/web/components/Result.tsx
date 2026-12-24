@@ -1,12 +1,12 @@
 import { Check, ChevronLeft, ChevronRight, Undo2 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { quantityOf, type Quantity } from '../format.js';
-import type { Fix } from '../../fix/index.js';
-import type { CheckedFinding } from '../protocol.js';
-import type { Check as CheckResult } from '../useCheck.js';
-import { BorderBeam } from './magic/border-beam.js';
-import { Stage } from './Stage.js';
-import { Button } from './ui/button.js';
+import { quantityOf, type Quantity } from '../format';
+import type { Fix } from '../../fix/index';
+import type { CheckedFinding } from '../protocol';
+import type { Check as CheckResult } from '../useCheck';
+import { BorderBeam } from './magic/border-beam';
+import { Stage } from './Stage';
+import { Button } from './ui/button';
 
 export interface Applied { fix: Fix; source: string; quantity: Quantity; factor: number }
 

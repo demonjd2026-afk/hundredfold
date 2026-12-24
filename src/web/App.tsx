@@ -1,13 +1,13 @@
 import { MotionConfig } from 'motion/react';
 import { lazy, Suspense } from 'react';
-import { Footer } from './components/Footer.js';
-import { Header } from './components/Header.js';
-import { Home } from './pages/Home.js';
-import { useRoute } from './useRoute.js';
-import { useTheme } from './useTheme.js';
+import { Footer } from './components/Footer';
+import { Header } from './components/Header';
+import { Home } from './pages/Home';
+import { useRoute } from './useRoute';
+import { useTheme } from './useTheme';
 
-const Demo = lazy(() => import('./pages/Demo.js'));
-const Built = lazy(() => import('./pages/Built.js'));
+const Demo = lazy(() => import('./pages/Demo'));
+const Built = lazy(() => import('./pages/Built'));
 
 export function App() {
   const [dark, setDark] = useTheme();

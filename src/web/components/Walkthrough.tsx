@@ -2,11 +2,11 @@ import { Check, FileCog, Hammer, Pause, Play, RefreshCw, ShieldCheck, ShieldX, T
 import { motion, useReducedMotion } from 'motion/react';
 import { Tabs } from 'radix-ui';
 import { useEffect, useState, type ReactNode } from 'react';
-import { cn } from '../lib/cn.js';
-import { PROMPTS } from '../novaLog.js';
-import { Terminal, type Line } from './Terminal.js';
-import { Button } from './ui/button.js';
-import { toneStyle } from './ui/card.js';
+import { cn } from '../lib/cn';
+import { PROMPTS } from '../novaLog';
+import { Terminal, type Line } from './Terminal';
+import { Button } from './ui/button';
+import { toneStyle } from './ui/card';
 
 const SECONDS_PER_STEP = 9;
 
@@ -103,7 +103,7 @@ export function Walkthrough() {
     <section className="box mt-5">
       <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
         <div>
-          <h2 className="section-title">How it was made with NOVA CLI, in six steps</h2>
+          <h2 className="section-title">How NOVA CLI was used, in six steps</h2>
           <p className="mt-2 text-muted">These are the real prompts and results from the evening of 24 December 2026, in Indian time.</p>
         </div>
         <Button look="primary" onClick={togglePlay}>{playing ? <Pause aria-hidden="true" className="size-4" /> : <Play aria-hidden="true" className="size-4" />}{playing ? 'Pause' : 'Play all steps'}</Button>

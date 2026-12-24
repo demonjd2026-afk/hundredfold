@@ -1,8 +1,8 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { extname, join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { analyze } from '../engine/index.js';
-import type { Finding } from '../engine/index.js';
+import { analyze } from '../engine/index';
+import type { Finding } from '../engine/index';
 
 const supportedExtensions = new Set(['.js', '.jsx', '.ts', '.tsx']);
 const skippedDirectories = new Set(['node_modules', 'dist', '.git']);

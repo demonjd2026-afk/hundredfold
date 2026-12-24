@@ -2,7 +2,7 @@
 import { Moon, Sun } from 'lucide-react';
 import { useRef } from 'react';
 import { flushSync } from 'react-dom';
-import { Button } from '../ui/button.js';
+import { Button } from '../ui/button';
 
 interface Props { dark: boolean; onChange: (dark: boolean) => void }
 

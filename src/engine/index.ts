@@ -1,9 +1,9 @@
 import { parse } from '@babel/parser';
-import { buildConstraints } from './constraints.js';
-import { provenFinding, unknownFinding } from './explain.js';
-import type { AnalysisResult, Finding, UnitFact } from './types.js';
+import { buildConstraints } from './constraints';
+import { provenFinding, unknownFinding } from './explain';
+import type { AnalysisResult, Finding, UnitFact } from './types';
 
-export type { AnalysisResult, Finding, SourceLocation, UnitFact, Verdict } from './types.js';
+export type { AnalysisResult, Finding, SourceLocation, UnitFact, Verdict } from './types';
 
 const MAX_BYTES = 100 * 1024;
 

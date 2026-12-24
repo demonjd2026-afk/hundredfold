@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'react';
-import { cn } from '../../lib/cn.js';
+import { cn } from '../../lib/cn';
 
 const LOOKS = {
   primary: 'bg-brand px-5 py-2.5 text-[17px] font-semibold text-on-brand hover:brightness-110 active:scale-[0.98]',

@@ -1,5 +1,5 @@
 import { CircleHelp, Coins, Hand, MousePointerClick, Timer } from 'lucide-react';
-import { Card, TONES } from './ui/card.js';
+import { Card, TONES } from './ui/card';
 
 const LIMITS = [
   { Icon: CircleHelp, title: 'It says “unknown” instead of guessing', text: 'If nothing states the unit of a value, you see that, not a warning. An unclear name is never reported as a mistake.' },

@@ -1,5 +1,5 @@
-import { Parts } from '../components/Parts.js';
-import { Walkthrough } from '../components/Walkthrough.js';
+import { Parts } from '../components/Parts';
+import { Walkthrough } from '../components/Walkthrough';
 
 export default function Built() {
   return (
