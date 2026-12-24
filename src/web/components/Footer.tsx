@@ -4,7 +4,7 @@ import { cn } from '../lib/cn';
 import { REPOSITORY } from '../links';
 
 const LINKS = [
-  { title: 'See it work', links: [['Overview', '#/'], ['Razorpay order', '#/demo/razorpay'], ['Stripe payment', '#/demo/stripe'], ['Session timer', '#/demo/timer']] },
+  { title: 'See it work', links: [['Guided demo', '#/watch'], ['Razorpay order', '#/demo/razorpay'], ['Stripe payment', '#/demo/stripe'], ['Session timer', '#/demo/timer']] },
   { title: 'Look inside', links: [['How it was built', '#/built'], ['Source code', REPOSITORY], ['The solver', `${REPOSITORY}/blob/main/src/engine/solver.ts`], ['The tests', `${REPOSITORY}/tree/main/src/engine`]] },
 ] as const;
 

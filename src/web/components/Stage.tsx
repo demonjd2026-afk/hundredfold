@@ -24,11 +24,12 @@ interface Props {
   dark: boolean;
   /** Leave out to show a fixed amount. */
   onAmount?: (amount: number) => void;
-  className?: string;
+  /** Name the guided demo uses to point here. */
+  tour?: string;
 }
 
 /** The right amount beside the amount the code produces, as coins drawn to the same scale. */
-export function Stage({ factor, previousFactor, quantity, amount, dark, onAmount, className }: Props) {
+export function Stage({ factor, previousFactor, quantity, amount, dark, onAmount, tour }: Props) {
   const words = WORDS[quantity];
   const small = Math.min(factor, previousFactor) < 1;
   const base = small ? Math.round(1 / Math.min(factor, previousFactor)) : 1;
@@ -38,8 +39,8 @@ export function Stage({ factor, previousFactor, quantity, amount, dark, onAmount
   const real = Math.max(base, Math.round(base * factor));
 
   return (
-    <section className={cn('relative isolate min-h-[316px] flex-1 overflow-hidden', className)} aria-label="Effect of this mistake">
-      <div className="absolute inset-0 -z-10 bg-raised">
+    <section data-tour={tour} className="relative isolate min-h-[316px] flex-1 overflow-hidden" aria-label="Effect of this mistake">
+      <div className="stage-ground absolute inset-0 -z-10">
         {hasWebGL() && <Suspense><FlutedBackdrop dark={dark} /></Suspense>}
       </div>
       <div className="absolute inset-0">
@@ -83,8 +84,8 @@ function FlatCoins({ left, right, split }: { left: number; right: number; split:
   return (
     <div className="grid h-full content-end px-6 pb-6" style={{ gridTemplateColumns: `${split}fr ${1 - split}fr` }}>
       {[left, right].map((count, side) => (
-        <div key={side} className="flex flex-wrap content-start gap-1 pr-6">
-          {Array.from({ length: count }, (_, index) => <i key={index} className={cn('rounded-full bg-gold', Math.max(left, right) > 200 ? 'size-1.5' : 'size-4')} />)}
+        <div key={side} className="flex flex-wrap content-start gap-1 pr-6 max-sm:gap-[3px]">
+          {Array.from({ length: count }, (_, index) => <i key={index} className={cn('flat-coin rounded-full', Math.max(left, right) > 200 ? 'size-1.5 max-sm:size-[3px]' : 'size-4 max-sm:size-2.5')} />)}
         </div>
       ))}
     </div>

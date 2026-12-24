@@ -1,10 +1,11 @@
-import { ArrowRight, DollarSign, IndianRupee, Timer } from 'lucide-react';
-import { useState } from 'react';
+import { ArrowRight, DollarSign, IndianRupee, Play, Timer } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { Limits } from '../components/Limits';
 import { Stage } from '../components/Stage';
 import { Terminal } from '../components/Terminal';
 import { Button, LinkButton } from '../components/ui/button';
 import { toneStyle } from '../components/ui/card';
+import { startTour, useTour } from '../tour/tour';
 import { useCheck } from '../useCheck';
 
 const BUG = 'razorpay.orders.create({ amount: totalPaise * 100 });';
@@ -29,9 +30,10 @@ export function Home({ dark }: { dark: boolean }) {
           <h1 className="text-[clamp(38px,4.7vw,118px)] leading-[0.99] font-bold tracking-[-0.035em] text-balance">Your code compiles. Your customer just paid 100 times too much.</h1>
           <p className="mt-7 max-w-[50ch] text-[clamp(18px,1.4vw,28px)] leading-[1.42] text-muted">Hundredfold finds where JavaScript mixes up rupees and paise, dollars and cents, or seconds and milliseconds. It proves each mistake line by line, then offers a fix it has already checked.</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <LinkButton look="primary" href="#/demo" className="px-6 py-3 text-[18px]">Open the live demo</LinkButton>
-            <LinkButton href="#/built" className="px-6 py-3 text-[18px]">See how NOVA was used</LinkButton>
+            <Button look="primary" onClick={() => void startTour()} className="px-6 py-3 text-[18px]"><Play aria-hidden="true" className="size-[18px]" />Watch the demo</Button>
+            <LinkButton href="#/demo" className="px-6 py-3 text-[18px]">Try it yourself</LinkButton>
           </div>
+          <p className="mt-3 text-muted">The demo plays on the real app and takes about two minutes. Stop it any time.</p>
         </div>
         <LiveLine dark={dark} />
       </section>
@@ -93,13 +95,15 @@ export function Home({ dark }: { dark: boolean }) {
 function LiveLine({ dark }: { dark: boolean }) {
   const [fixed, setFixed] = useState(false);
   const finding = useCheck(BUG)?.findings[0];
+  const touring = useTour() !== undefined;
+  useEffect(() => { if (touring) setFixed(false); }, [touring]);
   const source = fixed && finding?.fix ? finding.fix.fixed : BUG;
   return (
-    <div className="flex min-h-[500px] flex-col overflow-hidden rounded-3xl border border-line bg-surface shadow-panel">
-      <Stage factor={fixed ? 1 : finding?.errorFactor ?? 100} previousFactor={100} quantity="INR" amount={499} dark={dark} />
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line px-6 py-5 max-sm:px-4">
+    <div data-tour="hero-card" className="flex min-h-[500px] flex-col overflow-hidden rounded-3xl border border-line bg-surface shadow-panel">
+      <Stage tour="hero-stage" factor={fixed ? 1 : finding?.errorFactor ?? 100} previousFactor={100} quantity="INR" amount={499} dark={dark} />
+      <div data-tour="hero-code" className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line px-6 py-5 max-sm:px-4">
         <code className="font-mono text-[14px] leading-relaxed wrap-anywhere max-sm:text-[13px]">{source}</code>
-        <Button look={fixed ? 'outline' : 'primary'} disabled={!finding?.fix} onClick={() => setFixed(!fixed)} className={fixed ? 'px-5 py-2.5 text-[17px]' : ''}>{fixed ? 'Put it back' : finding?.fix?.title ?? 'Remove * 100'}</Button>
+        <Button data-tour="hero-fix" look={fixed ? 'outline' : 'primary'} disabled={!finding?.fix} onClick={() => setFixed(!fixed)} className={fixed ? 'px-5 py-2.5 text-[17px]' : ''}>{fixed ? 'Put it back' : finding?.fix?.title ?? 'Remove * 100'}</Button>
       </div>
     </div>
   );

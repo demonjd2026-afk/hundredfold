@@ -1,4 +1,4 @@
-import { Check, FileCog, Hammer, Pause, Play, RefreshCw, ShieldCheck, ShieldX, TerminalSquare, X } from 'lucide-react';
+import { Check, FileCog, Hammer, Pause, Play, RefreshCw, Rocket, ShieldCheck, ShieldX, TerminalSquare, X } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Tabs } from 'radix-ui';
 import { useEffect, useState, type ReactNode } from 'react';
@@ -10,7 +10,7 @@ import { toneStyle } from './ui/card';
 
 const SECONDS_PER_STEP = 9;
 
-interface Step { id: string; time: string; name: string; tone: Parameters<typeof toneStyle>[0]; Icon: typeof Check; typed: string; lines: Line[]; headline: string; receipt?: string; result: ReactNode; lesson: string }
+interface Step { id: string; time: string; name: string; tone: Parameters<typeof toneStyle>[0]; Icon: typeof Check; typed: string; lines: Line[]; headline: string; receipt?: string; skills?: string; result: ReactNode; lesson: string }
 
 const prompt = (text: string): Line[] => text.split('\n').map((line) => ({ text: line || ' ' }));
 
@@ -30,13 +30,13 @@ const STEPS: Step[] = [
     lesson: 'The rules came before the code. They apply to everyone: a person, NOVA or another agent.',
   },
   {
-    id: 'engine', time: '21:07', name: 'Ask for an engine', tone: 'amber', Icon: Hammer, typed: 'Prompt given to NOVA CLI', lines: prompt(PROMPTS.engine), receipt: 'a20685a2db36',
+    id: 'engine', time: '21:07', name: 'Ask for an engine', tone: 'amber', Icon: Hammer, typed: 'Prompt given to NOVA CLI', lines: prompt(PROMPTS.engine), receipt: 'a20685a2db36', skills: 'testing, debug',
     headline: 'All 16 of its tests passed. Then it met realistic code.',
     result: <Score good={4} total={28} label="realistic snippets it judged correctly" />,
     lesson: 'Passing your own tests is not proof. A harder test set was written before asking again.',
   },
   {
-    id: 'rebuild', time: '22:22', name: 'Rebuild it properly', tone: 'blue', Icon: RefreshCw, typed: 'Prompt given to NOVA CLI', lines: prompt(PROMPTS.rebuild), receipt: 'f84d1742c7f8',
+    id: 'rebuild', time: '22:22', name: 'Rebuild it properly', tone: 'blue', Icon: RefreshCw, typed: 'Prompt given to NOVA CLI', lines: prompt(PROMPTS.rebuild), receipt: 'f84d1742c7f8', skills: 'debug',
     headline: 'A real solver, and a big jump in quality',
     result: <Score good={75} total={86} label="checks passed after NOVA’s rebuild" />,
     lesson: 'NOVA’s receipt was honest: “No verification ran. This work is unproven.” The engine was then rewritten outside NOVA until all 86 passed.',
@@ -76,9 +76,29 @@ const STEPS: Step[] = [
     result: <Stamp good={false} />,
     lesson: 'Every test still passed with the bug in place. Only the unit check noticed it.',
   },
+  {
+    id: 'ship', time: '01:07', name: 'Put it live', tone: 'green', Icon: Rocket, typed: 'Typed inside NOVA CLI, shortened',
+    lines: [
+      { kind: 'command', text: '\\nova push' },
+      { text: '✓ Created, saved as v1 on main' },
+      { kind: 'command', text: '\\nova deploy' },
+      { kind: 'bad', text: '✗ This version did not pass NOVA’s browser check,' },
+      { kind: 'bad', text: '  so nothing was published.' },
+      { text: '  No React entry file (src/main.tsx)' },
+      { kind: 'note', text: 'The entry file and imports were changed to what NOVA expects' },
+      { kind: 'command', text: '\\nova push' },
+      { text: '✓ Saved as v2 on main' },
+      { kind: 'command', text: '\\nova deploy' },
+      { text: '  Tested 17 control(s) + 0 link(s), 0 issue(s) found' },
+      { kind: 'good', text: '✓ v2 is live.' },
+    ],
+    headline: 'NOVA refused the first version, then put the second one live',
+    result: <Score good={17} total={17} label="controls NOVA pressed without finding an issue" />,
+    lesson: 'NOVA opens the site in a real browser before it publishes anything. This page is hosted by NOVA.',
+  },
 ];
 
-/** Six recorded steps with NOVA CLI: what was typed, and what came back. */
+/** Seven recorded steps with NOVA CLI: what was typed, and what came back. */
 export function Walkthrough() {
   const [id, setId] = useState(STEPS[0]!.id);
   const [playing, setPlaying] = useState(false);
@@ -103,16 +123,16 @@ export function Walkthrough() {
     <section className="box mt-5">
       <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
         <div>
-          <h2 className="section-title">How NOVA CLI was used, in six steps</h2>
-          <p className="mt-2 text-muted">These are the real prompts and results from the evening of 24 December 2026, in Indian time.</p>
+          <h2 className="section-title">How NOVA CLI was used, in seven steps</h2>
+          <p className="mt-2 text-muted">These are the real prompts and results from the night of 24 December 2026, in Indian time.</p>
         </div>
         <Button look="primary" onClick={togglePlay}>{playing ? <Pause aria-hidden="true" className="size-4" /> : <Play aria-hidden="true" className="size-4" />}{playing ? 'Pause' : 'Play all steps'}</Button>
       </div>
 
       <Tabs.Root value={id} onValueChange={(next) => { setId(next); setPlaying(false); }} className="mt-6">
-        <Tabs.List aria-label="Steps" className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+        <Tabs.List aria-label="Steps" className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-7">
           {STEPS.map(({ id: value, name, time, tone, Icon }, position) => (
-            <Tabs.Trigger key={value} value={value} className="step group" style={toneStyle(tone)}>
+            <Tabs.Trigger key={value} value={value} data-tour={`step-${value}`} className="step group max-md:last:col-span-2" style={toneStyle(tone)}>
               <span className="flex w-full items-center justify-between"><span className="tile">{position + 1}</span><Icon aria-hidden="true" strokeWidth={1.7} className="size-5 text-(--tone)" /></span>
               <span className="mt-3 block text-left text-[17px] leading-tight font-semibold">{name}</span>
               <span className="mt-0.5 block text-left text-[15px] text-muted tabular-nums">{time}</span>
@@ -121,14 +141,14 @@ export function Walkthrough() {
           ))}
         </Tabs.List>
 
-        {STEPS.map(({ id: value, tone, typed, lines, headline, receipt, result, lesson }) => (
-          <Tabs.Content key={value} value={value} className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4 outline-none lg:h-[470px] lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]" style={toneStyle(tone)}>
+        {STEPS.map(({ id: value, tone, typed, lines, headline, receipt, skills, result, lesson }) => (
+          <Tabs.Content key={value} value={value} data-tour="step-panel" className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4 outline-none lg:h-[470px] lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]" style={toneStyle(tone)}>
             <Terminal title={typed} lines={lines} />
-            <motion.div className="card flex flex-col" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.35, ease: 'easeOut' }}>
+            <motion.div data-tour="step-result" className="card flex flex-col" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.35, ease: 'easeOut' }}>
               <h3 className="text-[clamp(24px,2vw,38px)] leading-[1.1] font-bold tracking-[-0.02em] text-balance">{headline}</h3>
               <div className="my-6 lg:my-auto">{result}</div>
               <p className="border-t border-(--tone)/25 pt-4 text-[18px] leading-normal">{lesson}</p>
-              {receipt && <p className="mt-2 text-muted">NOVA receipt <code className="font-mono text-[0.86em]">{receipt}</code></p>}
+              {receipt && <p className="mt-2 text-muted">NOVA receipt <code className="font-mono text-[0.86em]">{receipt}</code>{skills && <>. NOVA skills used: <code className="font-mono text-[0.86em]">{skills}</code></>}</p>}
             </motion.div>
           </Tabs.Content>
         ))}

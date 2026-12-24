@@ -1,3 +1,4 @@
+import { Credits } from '../components/Credits';
 import { Parts } from '../components/Parts';
 import { Walkthrough } from '../components/Walkthrough';
 
@@ -10,6 +11,7 @@ export default function Built() {
       </div>
       <Walkthrough />
       <Parts />
+      <Credits />
     </>
   );
 }

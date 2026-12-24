@@ -93,9 +93,11 @@
   .box { min-width: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); padding: clamp(20px, 2vw, 40px); box-shadow: var(--panel-shadow); }
   .card { min-width: 0; border: 1px solid color-mix(in srgb, var(--tone) 32%, transparent); border-radius: 14px; background: color-mix(in srgb, var(--tone) 9%, var(--surface)); padding: clamp(18px, 1.5vw, 30px); }
   .tile { display: grid; width: 40px; height: 40px; flex: none; place-items: center; border-radius: 10px; background: var(--tone); color: var(--surface); font-size: 21px; font-weight: 700; line-height: 1; padding-top: 3px; }
-  .step { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--page); padding: 14px 16px; cursor: pointer; transition: border-color 0.2s, background-color 0.2s; }
+  .step { position: relative; display: flex; flex-direction: column; justify-content: flex-start; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--page); padding: 14px 16px; cursor: pointer; transition: border-color 0.2s, background-color 0.2s; }
   .step:hover { border-color: var(--tone); }
   .step[data-state='active'] { border-color: var(--tone); background: color-mix(in srgb, var(--tone) 15%, var(--surface)); box-shadow: inset 0 0 0 1px var(--tone); }
+  .stage-ground { background: radial-gradient(120% 110% at 100% 0%, color-mix(in srgb, var(--tone-amber) 30%, transparent), transparent 62%), radial-gradient(110% 120% at 0% 0%, color-mix(in srgb, var(--tone-green) 24%, transparent), transparent 66%), var(--raised); }
+  .flat-coin { background: radial-gradient(circle at 35% 28%, #fff0c2, #e8b84f 42%, #a8741a); box-shadow: 0 1px 2px #0000004d; }
   .step:focus-visible { outline: none; } /* The selected look follows focus, so it is the focus mark. */
   .terminal { font-variant-ligatures: none; --terminal-line: #23413a; --terminal-muted: #9fb5a9; border-color: var(--terminal-line); background: #081712; color: #ecf4ee; }
   .section-title { font-size: clamp(26px, 2vw, 38px); font-weight: 700; line-height: 1.12; letter-spacing: -0.018em; text-wrap: balance; }
