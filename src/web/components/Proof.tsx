@@ -13,7 +13,7 @@ export function Proof({ finding, units, active, onActive }: Props) {
   return (
     <section aria-label="Proof" className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-flow-col lg:auto-cols-fr lg:grid-cols-none">
       {finding && (
-        <div data-tour="path" className="box">
+        <div className="box">
           <h2 className="section-title">How the value got there</h2>
           <p className="mt-2 text-muted">The shortest chain from where the unit is stated to where it breaks. Point at a step to see it in the editor.</p>
           <ol className="relative mt-5" onMouseLeave={() => onActive(null)}>
@@ -35,7 +35,7 @@ export function Proof({ finding, units, active, onActive }: Props) {
           </ol>
         </div>
       )}
-      <div data-tour="units" className="box">
+      <div className="box">
         <h2 className="section-title">Every unit it read in this file</h2>
         <p className="mt-2 text-muted">{explain(finding)}</p>
         {units.length === 0

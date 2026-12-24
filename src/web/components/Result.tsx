@@ -30,9 +30,9 @@ export function Result({ check, current, proven, index, applied, amounts, dark, 
   const factor = finding ? finding.errorFactor : applied && check && !check.error ? 1 : null;
 
   return (
-    <div data-tour="result" className="relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-panel">
+    <div className="relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-panel">
       {applied && !finding && <BorderBeam key={applied.source} color="var(--right)" />}
-      <div data-tour="verdict" className="flex min-h-[100px] shrink-0 items-start justify-between gap-5 px-6 pt-5 pb-4 max-sm:px-4">
+      <div className="flex min-h-[100px] shrink-0 items-start justify-between gap-5 px-6 pt-5 pb-4 max-sm:px-4">
         <div role="status" className="min-w-0">
           <h2 className="text-[25px] leading-[1.18] font-semibold tracking-[-0.01em] text-balance wrap-anywhere max-sm:text-[22px]">{headline(check, finding, applied)}</h2>
           <p className="mt-1 text-muted">{summary(check, proven.length)}</p>
@@ -47,7 +47,7 @@ export function Result({ check, current, proven, index, applied, amounts, dark, 
       </div>
 
       {quantity && factor !== null
-        ? <Stage tour="stage" factor={factor} previousFactor={finding ? factor : applied?.factor ?? 1} quantity={quantity} amount={amounts[quantity]} dark={dark} onAmount={(amount) => onAmount(quantity, amount)} />
+        ? <Stage factor={factor} previousFactor={finding ? factor : applied?.factor ?? 1} quantity={quantity} amount={amounts[quantity]} dark={dark} onAmount={(amount) => onAmount(quantity, amount)} />
         : <NothingToCompare finding={finding} check={check} />}
 
       <AnimatePresence mode="popLayout" initial={false}>
@@ -58,7 +58,7 @@ export function Result({ check, current, proven, index, applied, amounts, dark, 
               <code className="rounded-b-md bg-right-amount/12 px-3 whitespace-pre-wrap wrap-anywhere text-right-amount"><span aria-label="Add">+ </span>{finding.fix.after}</code>
             </div>
             <div className="flex items-center gap-4 max-sm:flex-col max-sm:items-start max-sm:gap-2.5">
-              <Button data-tour="fix" look="primary" disabled={!current} onClick={onApply}>{finding.fix.title}</Button>
+              <Button look="primary" disabled={!current} onClick={onApply}>{finding.fix.title}</Button>
               <p className="leading-snug text-muted">Changes line {finding.fix.line}. The edited file was checked again and this mistake is gone. Nothing changes until you press the button.</p>
             </div>
           </motion.section>

@@ -132,7 +132,7 @@ export function Walkthrough() {
       <Tabs.Root value={id} onValueChange={(next) => { setId(next); setPlaying(false); }} className="mt-6">
         <Tabs.List aria-label="Steps" className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-7">
           {STEPS.map(({ id: value, name, time, tone, Icon }, position) => (
-            <Tabs.Trigger key={value} value={value} data-tour={`step-${value}`} className="step group max-md:last:col-span-2" style={toneStyle(tone)}>
+            <Tabs.Trigger key={value} value={value} className="step group max-md:last:col-span-2" style={toneStyle(tone)}>
               <span className="flex w-full items-center justify-between"><span className="tile">{position + 1}</span><Icon aria-hidden="true" strokeWidth={1.7} className="size-5 text-(--tone)" /></span>
               <span className="mt-3 block text-left text-[17px] leading-tight font-semibold">{name}</span>
               <span className="mt-0.5 block text-left text-[15px] text-muted tabular-nums">{time}</span>
@@ -142,9 +142,9 @@ export function Walkthrough() {
         </Tabs.List>
 
         {STEPS.map(({ id: value, tone, typed, lines, headline, receipt, skills, result, lesson }) => (
-          <Tabs.Content key={value} value={value} data-tour="step-panel" className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4 outline-none lg:h-[470px] lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]" style={toneStyle(tone)}>
+          <Tabs.Content key={value} value={value} className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4 outline-none lg:h-[470px] lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]" style={toneStyle(tone)}>
             <Terminal title={typed} lines={lines} />
-            <motion.div data-tour="step-result" className="card flex flex-col" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.35, ease: 'easeOut' }}>
+            <motion.div className="card flex flex-col" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.35, ease: 'easeOut' }}>
               <h3 className="text-[clamp(24px,2vw,38px)] leading-[1.1] font-bold tracking-[-0.02em] text-balance">{headline}</h3>
               <div className="my-6 lg:my-auto">{result}</div>
               <p className="border-t border-(--tone)/25 pt-4 text-[18px] leading-normal">{lesson}</p>

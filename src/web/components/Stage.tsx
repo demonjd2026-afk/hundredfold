@@ -24,12 +24,10 @@ interface Props {
   dark: boolean;
   /** Leave out to show a fixed amount. */
   onAmount?: (amount: number) => void;
-  /** Name the guided demo uses to point here. */
-  tour?: string;
 }
 
 /** The right amount beside the amount the code produces, as coins drawn to the same scale. */
-export function Stage({ factor, previousFactor, quantity, amount, dark, onAmount, tour }: Props) {
+export function Stage({ factor, previousFactor, quantity, amount, dark, onAmount }: Props) {
   const words = WORDS[quantity];
   const small = Math.min(factor, previousFactor) < 1;
   const base = small ? Math.round(1 / Math.min(factor, previousFactor)) : 1;
@@ -39,7 +37,7 @@ export function Stage({ factor, previousFactor, quantity, amount, dark, onAmount
   const real = Math.max(base, Math.round(base * factor));
 
   return (
-    <section data-tour={tour} className="relative isolate min-h-[316px] flex-1 overflow-hidden" aria-label="Effect of this mistake">
+    <section className="relative isolate min-h-[316px] flex-1 overflow-hidden" aria-label="Effect of this mistake">
       <div className="stage-ground absolute inset-0 -z-10">
         {hasWebGL() && <Suspense><FlutedBackdrop dark={dark} /></Suspense>}
       </div>

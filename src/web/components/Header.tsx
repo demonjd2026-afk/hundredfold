@@ -2,9 +2,8 @@ import { ArrowUpRight, Hammer, Home, Play } from 'lucide-react';
 import { cn } from '../lib/cn';
 import { REPOSITORY } from '../links';
 import type { Route } from '../useRoute';
-import { startTour } from '../tour/tour';
 import { ThemeToggler } from './magic/theme-toggler';
-import { Button, LinkButton } from './ui/button';
+import { LinkButton } from './ui/button';
 import { SlidingHighlight } from './ui/sliding-tab';
 
 const PAGES = [
@@ -13,7 +12,7 @@ const PAGES = [
   { page: 'built', name: 'How it was built', href: '#/built', Icon: Hammer },
 ] as const;
 
-interface Props { page: Exclude<Route['page'], 'watch'>; dark: boolean; onDark: (dark: boolean) => void }
+interface Props { page: Route['page']; dark: boolean; onDark: (dark: boolean) => void }
 
 export function Header({ page, dark, onDark }: Props) {
   return (
@@ -41,7 +40,6 @@ export function Header({ page, dark, onDark }: Props) {
         })}
       </nav>
       <div className="flex items-center gap-2.5 justify-self-end">
-        <Button onClick={() => void startTour()} className="h-11 rounded-xl border-gold/60 px-4 py-0 font-semibold max-[1400px]:hidden"><Play aria-hidden="true" className="size-4 text-gold" />Watch the demo</Button>
         <LinkButton href={REPOSITORY} target="_blank" rel="noreferrer" className="h-11 rounded-xl px-4 py-0 max-sm:hidden">GitHub<ArrowUpRight aria-hidden="true" className="size-4 text-gold" /></LinkButton>
         <ThemeToggler dark={dark} onChange={onDark} />
       </div>

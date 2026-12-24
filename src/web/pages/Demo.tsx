@@ -67,14 +67,14 @@ export default function Demo({ dark, slug }: Props) {
       </div>
 
       <div className="grid gap-5 lg:h-[clamp(640px,calc(100vh-190px),1200px)] lg:grid-cols-[minmax(0,9fr)_minmax(0,11fr)]">
-        <div data-tour="editor" className="grid min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden rounded-2xl border border-line bg-surface shadow-panel">
+        <div className="grid min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden rounded-2xl border border-line bg-surface shadow-panel">
           <ToggleGroup.Root
             type="single" aria-label="Examples" className="isolate grid grid-cols-2 gap-1 border-b xl:grid-cols-4 border-line bg-page/60 p-2"
             value={examples.find((example) => example.source === source)?.name ?? ''}
             onValueChange={(name) => { const next = examples.find((example) => example.name === name); if (next) replaceSource(next.source); }}
           >
-            {examples.map(({ slug: id, name, source: code }) => (
-              <ToggleGroup.Item key={name} data-tour={`example-${id}`} value={name} className="relative flex-1 cursor-pointer rounded-lg px-3 py-2 leading-tight font-medium whitespace-nowrap text-muted transition-colors hover:text-ink data-[state=on]:text-ink">
+            {examples.map(({ name, source: code }) => (
+              <ToggleGroup.Item key={name} value={name} className="relative flex-1 cursor-pointer rounded-lg px-3 py-2 leading-tight font-medium whitespace-nowrap text-muted transition-colors hover:text-ink data-[state=on]:text-ink">
                 {code === source && <SlidingHighlight group="example" className="rounded-lg border border-line bg-surface shadow-[0_2px_8px_-2px_#00000026,inset_0_-2px_0_var(--gold)]" />}
                 {name}
               </ToggleGroup.Item>

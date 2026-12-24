@@ -13,7 +13,6 @@ export function hasWebGL(): boolean {
     const names = context?.getExtension('WEBGL_debug_renderer_info');
     const driver = String(names ? context?.getParameter(names.UNMASKED_RENDERER_WEBGL) : '');
     supported = context !== null && !SOFTWARE.test(driver);
-    context?.getExtension('WEBGL_lose_context')?.loseContext();
   }
   return supported;
 }
