@@ -11,6 +11,7 @@ export function Tour() {
 }
 
 function Playing({ index, paused, pressing, problem }: TourState) {
+  const shade = useRef<HTMLDivElement>(null);
   const light = useRef<HTMLDivElement>(null);
   const pointer = useRef<HTMLDivElement>(null);
   const caption = useRef<HTMLDivElement>(null);
@@ -32,6 +33,7 @@ function Playing({ index, paused, pressing, problem }: TourState) {
         const share = calm ? 1 : 1 - Math.exp(-(time - last) / 110);
         for (const key of Object.keys(goal) as (keyof typeof goal)[]) now[key] += (goal[key] - now[key]) * share;
         Object.assign(light.current!.style, { transform: `translate(${now.x}px, ${now.y}px)`, width: `${now.w}px`, height: `${now.h}px` });
+        shade.current!.style.clipPath = around(now);
         caption.current!.dataset.side = captionSide(lit);
         pointer.current!.style.transform = `translate(${now.px}px, ${now.py}px)`;
       }
@@ -54,7 +56,8 @@ function Playing({ index, paused, pressing, problem }: TourState) {
 
   return (
     <motion.div className="fixed inset-0 z-50" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
-      <div ref={light} aria-hidden="true" className="absolute top-0 left-0 rounded-[20px] shadow-[0_0_0_200vmax_#04100bb8] outline-2 outline-offset-2 outline-[#e8c06c]" />
+      <div ref={shade} aria-hidden="true" className="absolute inset-0 bg-[#04100bb8]" />
+      <div ref={light} aria-hidden="true" className="absolute top-0 left-0 rounded-[20px] outline-2 outline-offset-2 outline-[#e8c06c]" />
       <div ref={pointer} aria-hidden="true" className="absolute top-0 left-0">
         {pressing && <motion.span className="absolute -top-5 -left-5 size-10 rounded-full border-[3px] border-[#e8c06c]" initial={{ scale: 0.3, opacity: 1 }} animate={{ scale: 1.9, opacity: 0 }} transition={{ duration: 0.6 }} />}
         <MousePointer2 strokeWidth={1.5} className={cn('size-8 fill-[#fff6df] text-[#0b3528] drop-shadow-[0_4px_8px_#00000080] transition-transform duration-150', pressing && 'scale-75')} />
@@ -80,6 +83,13 @@ function Playing({ index, paused, pressing, problem }: TourState) {
       </div>
     </motion.div>
   );
+}
+
+/** The whole screen with a rounded hole. A very wide shadow looks the same, but needs far more memory. */
+function around({ x, y, w, h }: { x: number; y: number; w: number; h: number }): string {
+  const r = Math.min(20, w / 2, h / 2);
+  const corner = `a${r} ${r} 0 0 1`;
+  return `path(evenodd, "M0 0H${innerWidth}V${innerHeight}H0Z M${x + r} ${y}h${w - 2 * r}${corner} ${r} ${r}v${h - 2 * r}${corner} ${-r} ${r}h${2 * r - w}${corner} ${-r} ${-r}v${2 * r - h}${corner} ${r} ${-r}Z")`;
 }
 
 function Control({ name, onClick, children }: { name: string; onClick: () => void; children: ReactNode }) {
