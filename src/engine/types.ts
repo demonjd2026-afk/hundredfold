@@ -17,6 +17,14 @@ export interface Finding {
   message: string;
 }
 
+/** One place where the file states a unit, and what states it. */
+export interface UnitFact {
+  label: string;
+  unit: string;
+  statedBy: 'name' | 'api';
+  location: SourceLocation;
+}
+
 export interface AnalysisResult {
   findings: Finding[];
   error?: string;

@@ -15,7 +15,9 @@ export interface Anchor {
   quiet: boolean;
 }
 
-interface Edge { to: string; location: SourceLocation | null }
+/** `origin` marks the direction from a value back to what it was computed from. */
+interface Edge { to: string; location: SourceLocation | null; origin: boolean }
+interface Loop { left: string; right: string; location: SourceLocation; factor: Rational }
 
 export interface Contradiction {
   expected: Anchor;
@@ -36,18 +38,23 @@ export class UnitSolver {
   private readonly weight = new Map<string, Rational>();
   private readonly facts = new Map<string, Anchor[]>();
   private readonly edges = new Map<string, Edge[]>();
+  private readonly loops: Loop[] = [];
 
-  /** States size(left) = ratio * size(right). Returns false if it adds nothing new. */
+  /** States size(left) = ratio * size(right), where left is computed from right. Returns true when it joins two sets. */
   link(left: string, right: string, ratio: Rational, location: SourceLocation | null): boolean {
     const a = this.find(left);
     const b = this.find(right);
-    if (a.root === b.root) return false;
+    if (a.root === b.root) {
+      const factor = divide(divide(a.size, b.size), ratio);
+      if (location && !equal(factor, rational(1n))) this.loops.push({ left, right, location, factor });
+      return false;
+    }
     this.parent.set(a.root, b.root);
     this.weight.set(a.root, divide(multiply(ratio, b.size), a.size));
     this.facts.set(b.root, [...(this.facts.get(b.root) ?? []), ...(this.facts.get(a.root) ?? [])]);
     this.facts.delete(a.root);
-    this.edgesOf(left).push({ to: right, location });
-    this.edgesOf(right).push({ to: left, location });
+    this.edgesOf(left).push({ to: right, location, origin: true });
+    this.edgesOf(right).push({ to: left, location, origin: false });
     return true;
   }
 
@@ -60,6 +67,10 @@ export class UnitSolver {
     return this.facts.get(this.find(node).root) ?? [];
   }
 
+  allFacts(): readonly Anchor[] {
+    return [...this.facts.values()].flat();
+  }
+
   /** size(left) / size(right), when both are in the same connected set. */
   ratio(left: string, right: string): Rational | undefined {
     const a = this.find(left);
@@ -68,7 +79,27 @@ export class UnitSolver {
   }
 
   contradictions(): Contradiction[] {
-    return [...this.facts.values()].flatMap((facts) => this.conflictsIn(facts));
+    const conflicts = [...this.facts.values()].flatMap((facts) => this.conflictsIn(facts));
+    const explained = new Set(conflicts.map(({ actual }) => this.find(actual.node).root));
+    const loops = this.loops.filter(({ left }) => !explained.has(this.find(left).root)).flatMap((loop) => this.loopConflict(loop) ?? []);
+    return [...conflicts, ...unique(loops, ({ steps }) => `${steps[0]!.line}:${steps[0]!.column}`)];
+  }
+
+  /**
+   * One value used at two scales, as in `vip ? totalPaise : totalPaise * 100`. The value
+   * must state its own unit: `inRupees ? amount * 100 : amount` is a correct conversion.
+   */
+  private loopConflict({ right, location, factor }: Loop): Contradiction | undefined {
+    const seen = new Set([right]);
+    const queue = [right];
+    for (let index = 0; index < queue.length; index++) {
+      const fact = this.factsAbout(right).find(({ node, role }) => node === queue[index] && role !== 'sink');
+      if (fact) return { expected: { ...fact, location }, actual: fact, steps: [location], factor };
+      for (const { to, origin } of this.edges.get(queue[index]!) ?? []) {
+        if (origin && !seen.has(to)) { seen.add(to); queue.push(to); }
+      }
+    }
+    return undefined;
   }
 
   private conflictsIn(facts: Anchor[]): Contradiction[] {
@@ -125,6 +156,11 @@ export class UnitSolver {
       if (!previous) break;
       if (previous.location) steps.push(previous.location);
       node = previous.node;
+    }
+    // `x = x * 100`: the value flows from the first name to the later write, not back.
+    if (expected.role === 'target' && actual.role === 'target' && earlier(expected, actual) === expected) {
+      [expected, actual] = [actual, expected];
+      steps.reverse();
     }
     const sameDimension = expected.unit.dimension === actual.unit.dimension;
     return { expected, actual, steps, factor: sameDimension ? divide(this.rootSize(expected), this.rootSize(actual)) : null };

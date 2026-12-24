@@ -1,0 +1,28 @@
+# NOVA team policy. Committed on purpose: the same rules apply to a change
+# written by a person, by NOVA, or by any other agent.
+version: 1
+
+# Paths a change must not touch without a human saying so.
+protected_paths:
+  - .github/workflows/**
+  - infra/production/**
+  - migrations/**
+
+# Branches whose publishing and history-changing operations need fresh approval.
+protected_branches:
+  - main
+  - master
+  - release/*
+  - production
+
+# Checks that must pass before work is called done.
+required_checks:
+  - test
+  - lint
+
+# Actions NOVA must ask about, every time.
+approval_required_for:
+  - git push
+  - database migration
+  - production configuration
+  - dependency install

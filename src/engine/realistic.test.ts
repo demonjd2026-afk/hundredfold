@@ -48,7 +48,27 @@ await razorpay.orders.create({ amount: total });`;
     expect(provenIn('const start = Date.now();\nwork();\nconst elapsedSeconds = Date.now() - start;')).toHaveLength(1);
   });
 
+  it('catches one value used at two scales', () => {
+    const [finding] = provenIn('razorpay.orders.create({ amount: vip ? totalPaise : totalPaise * 100 });');
+    expect(finding!.errorFactor).toBe(100);
+  });
+
+  it('gets the direction right when a named total is converted twice', () => {
+    const found = provenIn('let totalPaise = cart.sumPaise;\ntotalPaise = totalPaise * 100;\nrazorpay.orders.create({ amount: totalPaise });');
+    expect(found).toHaveLength(1);
+    expect(found[0]!.errorFactor).toBe(100);
+    expect(found[0]!.path.at(-1)!.line).toBe(2);
+  });
+
+  it('reports one mistake once, where it happens', () => {
+    const pay = 'razorpay.orders.create({ amount: totalPaise });';
+    const found = provenIn(`const totalPaise = priceInRupees;\n${pay}\n${pay}`);
+    expect(found).toHaveLength(1);
+    expect(found[0]!.path.at(-1)!.line).toBe(1);
+  });
+
   it.each([
+    ['a value converted only when needed', 'const paise = inRupees ? amount * 100 : amount;\nrazorpay.orders.create({ amount: paise });'],
     ['a named conversion constant', 'const PAISE_PER_RUPEE = 100;\nrazorpay.orders.create({ amount: priceInRupees * PAISE_PER_RUPEE });'],
     ['a session length', 'const SESSION_MINUTES = 30;\nconst expiresAt = new Date(Date.now() + SESSION_MINUTES * 60 * 1000);'],
     ['a price on screen', 'const el = <p>₹{(totalPaise / 100).toFixed(2)}</p>;'],

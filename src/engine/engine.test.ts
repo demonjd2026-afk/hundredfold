@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { analyze } from './index.js';
+import { analyze, readUnits } from './index.js';
 
 describe('analyze', () => {
   it('proves a Razorpay amount converted from paise twice is 100 times too large', () => {
@@ -113,5 +113,19 @@ describe('analyze', () => {
 
     expect(result.error).toMatch(/100\s*KB|100 kilobytes/i);
     expect(result.findings).toEqual([]);
+  });
+});
+
+describe('readUnits', () => {
+  it('lists each stated unit with what states it', () => {
+    const units = readUnits('const total = subtotalPaise;\nrazorpay.orders.create({ amount: total });');
+    expect(units.map(({ label, unit, statedBy, location }) => [location.line, label, unit, statedBy])).toEqual([
+      [1, 'subtotalPaise', 'paise', 'name'],
+      [2, 'The Razorpay amount', 'paise', 'api'],
+    ]);
+  });
+
+  it('returns nothing for code it cannot parse', () => {
+    expect(readUnits('const a = ;')).toEqual([]);
   });
 });

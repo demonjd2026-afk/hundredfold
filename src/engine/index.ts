@@ -1,9 +1,9 @@
 import { parse } from '@babel/parser';
 import { buildConstraints } from './constraints.js';
 import { provenFinding, unknownFinding } from './explain.js';
-import type { AnalysisResult, Finding } from './types.js';
+import type { AnalysisResult, Finding, UnitFact } from './types.js';
 
-export type { AnalysisResult, Finding, SourceLocation, Verdict } from './types.js';
+export type { AnalysisResult, Finding, SourceLocation, UnitFact, Verdict } from './types.js';
 
 const MAX_BYTES = 100 * 1024;
 
@@ -25,6 +25,26 @@ export function analyze(source: string): AnalysisResult {
     return { findings: findings.sort(byPosition) };
   } catch (error) {
     if (error instanceof RangeError) return { findings: [], error: 'This code is nested too deeply to analyse.' };
+    throw error;
+  }
+}
+
+/** Lists every unit the engine read from this file, in reading order. */
+export function readUnits(source: string): UnitFact[] {
+  if (new TextEncoder().encode(source).byteLength > MAX_BYTES) return [];
+  try {
+    const ast = parseSource(source);
+    if (typeof ast === 'string') return [];
+    const seen = new Set<string>();
+    return buildConstraints(ast, source).solver.allFacts()
+      .map(({ label, unit, role, location }): UnitFact => ({ label, unit: unit.name, statedBy: role === 'sink' ? 'api' : 'name', location }))
+      .filter(({ label, unit, location }) => {
+        const id = `${location.line}:${label}:${unit}`;
+        return !seen.has(id) && Boolean(seen.add(id));
+      })
+      .sort((a, b) => a.location.line - b.location.line || a.location.column - b.location.column);
+  } catch (error) {
+    if (error instanceof RangeError) return [];
     throw error;
   }
 }

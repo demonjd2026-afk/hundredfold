@@ -1,0 +1,121 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Banker's green and coin gold. Every colour is defined once per theme, here. */
+:root {
+  color-scheme: light;
+  --page: #f1f5f1;
+  --surface: #ffffff;
+  --raised: #e6eee8;
+  --ink: #0a2018;
+  --muted: #4a6156;
+  --line: #cddad1;
+  --gold: #835600;
+  --brand: #0f4a38;
+  --on-brand: #ffffff;
+  --wrong: #bd2716;
+  --right: #08704d;
+  --tone-green: #0d7050;
+  --tone-teal: #0b6f7c;
+  --tone-blue: #2a5cad;
+  --tone-plum: #7b3f92;
+  --tone-amber: #935e00;
+  --tone-coral: #bd3a1c;
+  --panel-shadow: 0 1px 2px #0a201814, 0 18px 44px -22px #0a20184d;
+  --tabs-shadow: inset 0 1px 3px #0a20181a, 0 1px 0 #ffffff;
+  --highlight-shadow: 0 6px 16px -6px #0f4a3899, inset 0 1px 0 #ffffff2e;
+  --code-keyword: #0b6b52;
+  --code-string: #8a4b00;
+  --code-number: #a03512;
+  --code-call: #06304a;
+}
+
+.dark {
+  color-scheme: dark;
+  --page: #06110d;
+  --surface: #0c1a15;
+  --raised: #15291f;
+  --ink: #ecf4ee;
+  --muted: #9fb5a9;
+  --line: #20372c;
+  --gold: #e8c06c;
+  --brand: #e8c06c;
+  --on-brand: #1d1502;
+  --wrong: #ff8271;
+  --right: #63dba9;
+  --tone-green: #5fd6a4;
+  --tone-teal: #5fcfdc;
+  --tone-blue: #8bb4f7;
+  --tone-plum: #d7a0ec;
+  --tone-amber: #ecc36d;
+  --tone-coral: #ff9478;
+  --panel-shadow: 0 24px 60px -30px #000000;
+  --tabs-shadow: inset 0 1px 4px #00000080, 0 1px 0 #ffffff0a;
+  --highlight-shadow: 0 6px 20px -6px #e8c06c80, inset 0 1px 0 #ffffff73;
+  --code-keyword: #7fd1b0;
+  --code-string: #e8c98b;
+  --code-number: #ffab8a;
+  --code-call: #ffffff;
+}
+
+@theme inline {
+  --font-sans: 'Anek Latin Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-gold: var(--gold);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --color-wrong: var(--wrong);
+  --color-right-amount: var(--right);
+  --shadow-panel: var(--panel-shadow);
+  --shadow-tabs: var(--tabs-shadow);
+  --shadow-highlight: var(--highlight-shadow);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { background: var(--page); color: var(--ink); font: 400 17px/1.45 var(--font-sans); -webkit-font-smoothing: antialiased; }
+  * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--muted) 45%, transparent) transparent; }
+  code { font-variant-ligatures: none; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  input[type='number'] { appearance: textfield; }
+  input[type='number']::-webkit-inner-spin-button { display: none; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
+
+@layer components {
+  .box { min-width: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); padding: clamp(20px, 2vw, 40px); box-shadow: var(--panel-shadow); }
+  .card { min-width: 0; border: 1px solid color-mix(in srgb, var(--tone) 32%, transparent); border-radius: 14px; background: color-mix(in srgb, var(--tone) 9%, var(--surface)); padding: clamp(18px, 1.5vw, 30px); }
+  .tile { display: grid; width: 40px; height: 40px; flex: none; place-items: center; border-radius: 10px; background: var(--tone); color: var(--surface); font-size: 21px; font-weight: 700; line-height: 1; padding-top: 3px; }
+  .step { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--page); padding: 14px 16px; cursor: pointer; transition: border-color 0.2s, background-color 0.2s; }
+  .step:hover { border-color: var(--tone); }
+  .step[data-state='active'] { border-color: var(--tone); background: color-mix(in srgb, var(--tone) 15%, var(--surface)); box-shadow: inset 0 0 0 1px var(--tone); }
+  .step:focus-visible { outline: none; } /* The selected look follows focus, so it is the focus mark. */
+  .terminal { font-variant-ligatures: none; --terminal-line: #23413a; --terminal-muted: #9fb5a9; border-color: var(--terminal-line); background: #081712; color: #ecf4ee; }
+  .section-title { font-size: clamp(26px, 2vw, 38px); font-weight: 700; line-height: 1.12; letter-spacing: -0.018em; text-wrap: balance; }
+}
+
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* CodeMirror builds its own markup, so it is styled by its class names. */
+.editor { min-height: 0; }
+.editor .cm-editor { height: 100%; font-size: 15px; }
+.editor .cm-editor.cm-focused { outline: none; }
+.editor .cm-scroller { overflow: auto; font-family: var(--font-mono); font-variant-ligatures: none; line-height: 1.72; }
+.editor .cm-content { padding: 14px 0; color: var(--ink); caret-color: var(--ink); }
+.editor .cm-line { padding: 0 20px 0 12px; }
+.editor .cm-gutters { border: 0; background: var(--surface); color: var(--muted); }
+.editor .cm-lineNumbers .cm-gutterElement { padding: 0 12px 0 20px; }
+.editor .cm-content ::selection { background: color-mix(in srgb, var(--gold) 34%, transparent); }
+.proof-line { background: color-mix(in srgb, var(--gold) 12%, transparent); }
+.proof-line.is-end { background: color-mix(in srgb, var(--wrong) 16%, transparent); }
+.proof-line.is-active { background: color-mix(in srgb, var(--gold) 30%, transparent); }
+.code-end { text-decoration: underline wavy var(--wrong) 1.5px; text-underline-offset: 5px; }
+.code-active { border-radius: 2px; background: color-mix(in srgb, var(--gold) 34%, transparent); }
+@media (max-width: 1023px) { .editor .cm-editor { max-height: 400px; font-size: 13.5px; } }
