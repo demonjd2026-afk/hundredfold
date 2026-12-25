@@ -75,17 +75,7 @@ locations between the two facts that disagree.
 | Verdict | Meaning | CLI exit code |
 |---|---|---|
 | proven | Every step rests on known facts | 1 |
-| possible | At least one step relies on the name model; ask the user to confirm | 0 |
 | unknown | Not enough evidence, stated openly | 0 |
-
-A model guess can never produce "proven".
-
-## Name model
-
-A small neural network over character n-grams reads an identifier (`cartAmt`,
-`sessionTtl`) and returns a probability per unit, plus "none". It runs in the browser.
-Below the confidence threshold it answers "unknown". The threshold is chosen on
-validation data only.
 
 ## Where it stops
 
@@ -101,17 +91,13 @@ validation data only.
 | Pasted code tries to execute | Parsed only; no eval, Function or dynamic import |
 | Pasted code injects HTML | Rendered as text; no raw HTML; strict Content Security Policy |
 | Huge or deeply nested input freezes the page | 100 KB limit, web worker, 2-second timeout |
-| Code leaks to a third party | No network calls after load; CSP `connect-src 'self'` |
-| Secrets in the repo | There are none; CI fails if a key pattern appears |
+| Code leaks to a third party | No network calls after load; CSP `connect-src 'none'` |
 
 ## Measurement
 
-- `eval/planted`: files with one known bug each.
-- `eval/clean`: correct files, including GST, discounts and real conversions.
-- `eval/heldout`: not opened while building; run once, after the freeze.
-
-Report detection rate, false-alarm rate, counts and 95% Wilson intervals, with the name
-model on and off. Publish the misses as well.
+`npm run eval` checks 30 correct snippets and 30 twins with one planted mistake each, after
+the engine is finished. It reports the detection rate and the false-alarm rate with 95% Wilson
+intervals, and lists every miss. The results, and a run on published packages, are in the README.
 
 ## Stack
 

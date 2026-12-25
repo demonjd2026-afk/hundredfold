@@ -2,6 +2,7 @@
   "name": "hundredfold",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,6 +10,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "lint": "npm run typecheck && npm run hundredfold -- check examples/checkout",
+    "eval": "tsx eval/run.ts",
     "typecheck": "tsc --noEmit",
     "hundredfold": "tsx src/cli/index.ts"
   },
